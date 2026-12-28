@@ -591,29 +591,62 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 
 
-/* Course details: accessible native disclosure panels */
-.course-grid{align-items:start}
-.course-disclosure{display:block;align-self:start}
-.course-disclosure>summary{display:block;cursor:pointer;list-style:none;position:relative;min-height:0;user-select:none}
-.course-disclosure>summary::-webkit-details-marker{display:none}
-.course-disclosure>summary::marker{content:""}
-.course-disclosure>summary:focus-visible{outline:3px solid #b5a0d6;outline-offset:-4px}
-.course-disclosure .course-title{display:block;font-size:23px;font-weight:800;line-height:1.4;letter-spacing:-.5px;margin:7px 0 5px}
-.course-disclosure .course-subtitle{display:block;font-size:15px;line-height:1.6}
-.course-summary-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid rgba(79,56,125,.15);margin-top:20px;padding-top:14px;font-size:14px}
-.course-summary-meta strong{font-size:20px;font-weight:800;white-space:nowrap}
-.course-disclosure .practice .course-summary-meta{border-color:rgba(255,255,255,.2)}
-.course-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.64);padding:10px 14px;border-radius:10px;font-size:14px;font-weight:750;margin-top:14px;color:#4f387d}
-.course-disclosure .practice .course-toggle{background:rgba(255,255,255,.14);color:#fff}
-.course-disclosure[open]>summary{border-bottom:1px solid #dfd8e9}
-.course-disclosure .hide-details{display:none}
-.course-disclosure[open] .show-details{display:none}
-.course-disclosure[open] .hide-details{display:inline}
-.course-chevron{display:inline-block;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:3px;margin-bottom:5px;transition:transform .2s}
-.course-disclosure[open] .course-chevron{transform:rotate(225deg);margin-bottom:0}
-.course-disclosure>summary:hover .course-toggle{box-shadow:inset 0 0 0 1px currentColor}
-.hero-course-price::after{content:"›";font-size:22px;line-height:1;margin-left:8px;vertical-align:middle;color:#7656a8}
-@media(max-width:490px){.course-disclosure .course-title{font-size:22px}.course-summary-meta{font-size:13px}.course-summary-meta strong{font-size:19px}}
+/* Soft, lively visual refresh */
+.course-art{background-image:url("course-illustrations-2027.png");background-size:300% auto;background-repeat:no-repeat;background-color:#eee4f4;aspect-ratio:1;display:block;overflow:hidden}.art-basic{background-position:0% 50%}.art-practice{background-position:50% 50%}.art-tax{background-position:100% 50%}
+:root{--purple:#8064b4;--purple-dark:#55407e;--navy:#202c46;--lavender:#b5a0d6;--gold:#c8a96e;--cream:#fbf9fc;--cream2:#f1edf7;--text:#202c46;--text-mid:#455169;--text-muted:#5f6880}
+body{background:#fff}
+nav{border-bottom:1px solid #eee8f4;background:rgba(255,255,255,.96)}
+.nav-cta{background:#202c46}.nav-cta:hover{background:#55407e}
+.new-hero{background:radial-gradient(ellipse at 92% 15%,#ddcdef 0%,transparent 45%),linear-gradient(120deg,#fffaf4 0%,#f5effb 55%,#eee4f8 100%);color:#202c46;padding:119px 48px 62px;overflow:hidden}
+.new-hero .hero-inner{gap:56px;grid-template-columns:1.14fr .86fr}
+.new-hero .hero-tag{color:#60478c;background:#faf7ff;border:1px solid #d4c6e7}
+.new-hero h1{color:#202c46;font-size:clamp(35px,4.7vw,62px);letter-spacing:-2px;margin:0 0 18px;line-height:1.24}
+.hero-highlight{color:#7555a7}
+.new-hero .hero-sub{color:#36435c;font-size:22px}
+.new-hero .hero-desc{color:#4a576f;font-size:17px}
+.light-primary{background:#202c46;border-color:#202c46;color:#fff;box-shadow:0 8px 25px rgba(32,44,70,.16)}
+.light-primary:hover{background:#55407e;border-color:#55407e;color:white}
+.light-outline{color:#55407e;border-color:#9f88c8;background:rgba(255,255,255,.6)}
+.light-outline:hover{background:#55407e;color:white;border-color:#55407e}
+.hero-text-link{color:#55407e}
+.new-schedule{background:rgba(255,255,255,.88);border:1px solid rgba(181,160,214,.4);box-shadow:0 16px 40px rgba(80,54,118,.10);padding:24px;border-radius:26px}
+.hero-course{gap:11px;padding:12px 0;border-color:#ece4f2}
+.hero-course .hero-course-art{flex:0 0 62px;aspect-ratio:1;border-radius:14px}
+.hero-course .hero-course-text{flex:1;min-width:0}
+.hero-course strong{font-size:16px;letter-spacing:-.3px}
+.hero-course span:not(.hero-course-price):not(.hero-course-art){font-size:12px;color:#626d80}
+.hero-course-price{font-size:15px;letter-spacing:-.3px;color:#55407e}
+.hero-course-price::after{content:"›";font-size:21px;margin-left:5px;vertical-align:middle;color:#8b70b9}
+.schedule-btn{background:#202c46;border-radius:14px}
+#courses{background:linear-gradient(180deg,#fff 0%,#faf7ff 100%);padding:74px 48px}
+.visual-course-grid{gap:23px;align-items:stretch;margin-top:28px}
+.course-tile{min-width:0;overflow:hidden;background:white;border:1px solid #e5dcef;border-radius:24px;box-shadow:0 7px 20px rgba(74,47,118,.06);transition:transform .22s,box-shadow .22s}
+.course-tile:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(74,47,118,.13)}
+.course-tile-link{text-decoration:none;color:#202c46;display:flex;flex-direction:column;height:100%}
+.course-tile-link:focus-visible{outline-offset:-5px}
+.course-tile .course-art{aspect-ratio:1.28;flex-shrink:0}
+.course-tile-content{padding:24px;flex:1;display:flex;flex-direction:column;gap:8px}
+.course-label{font-size:13px;font-weight:800;color:#72549f}
+.course-tile h3{font-size:24px;line-height:1.4;letter-spacing:-.7px;font-weight:850}
+.course-tile p{font-size:15px;color:#4f5c74;line-height:1.6;margin:0;flex:1}
+.tile-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:14px;border-top:1px solid #eae4f0;color:#59647c;font-size:14px}
+.tile-meta strong{font-size:20px;color:#202c46;white-space:nowrap}
+.tile-cta{display:flex;align-items:center;justify-content:space-between;background:#594282;color:white;padding:12px 16px;border-radius:12px;font-size:16px;font-weight:700;margin-top:10px;line-height:1.4}
+.tile-cta span{font-size:22px}
+.course-tile:nth-child(2) .tile-cta{background:#202c46}.course-tile:nth-child(3) .tile-cta{background:#594282}
+.schedule-strip{border:1px solid #e5d9ee;background:#f1ebf8;border-radius:18px;padding:22px 24px}
+#lecture{background:#fff}.new-lec-card{background:linear-gradient(145deg,#fff,#faf7fd);border-color:#e2d7ef;border-radius:24px;box-shadow:0 7px 24px rgba(74,47,118,.05);gap:14px}
+.new-lec-card h3 a{color:#202c46;text-decoration:none}.new-lec-card h3 a:hover{color:#6e50a0;text-decoration:underline;text-underline-offset:4px}
+.lecture-time{margin-top:auto}.lecture-note{background:#f5eff9;border-radius:18px}
+#apply{background:linear-gradient(125deg,#f5effa,#eae2f3)}.application-card,.apply-contact{border-radius:22px;box-shadow:0 8px 30px rgba(74,47,118,.07)}
+#why{background:#f8f5fb}.why-card{border-radius:20px;border-color:#e5dbed}
+#programs .prog-card{border-radius:20px;box-shadow:0 7px 20px rgba(74,47,118,.06)}#programs .prog-card:nth-child(1) .prog-header{background:linear-gradient(140deg,#7155a0,#9679bd)}#programs .prog-card:nth-child(2) .prog-header{background:linear-gradient(140deg,#877047,#a58c5b)}#programs .prog-card:nth-child(3) .prog-header{background:linear-gradient(140deg,#202c46,#4d5276)}
+#ribbon-forum{background:#6e5498}.video-link{color:#fff;border-color:#e8dbfa}
+#profile{background:linear-gradient(135deg,#202c46,#34334e)}.media-link{border-radius:12px}
+#news{background:#faf8fc}#location{background:#f2edf7}#contact{background:linear-gradient(135deg,#202c46,#503e72)}
+@media(max-width:1100px){.new-hero .hero-inner{gap:35px}.course-tile-content{padding:19px}.course-tile h3{font-size:22px}}
+@media(max-width:900px){.new-hero{padding:100px 24px 50px}.new-hero .hero-inner{grid-template-columns:1fr;gap:28px}.new-hero h1{font-size:clamp(35px,6vw,52px);letter-spacing:-1px}.new-hero .hero-desc{max-width:650px}.hero-course .hero-course-art{flex-basis:64px}.hero-course strong{font-size:17px}.hero-course-price{font-size:17px}.visual-course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}#courses{padding:60px 24px}.course-tile .course-art{aspect-ratio:1.25}}
+@media(max-width:570px){.new-schedule{padding:20px 16px}.new-hero h1{font-size:35px}.hero-course .hero-course-art{flex-basis:52px}.hero-course strong{font-size:15px}.hero-course-price{font-size:14px}.hero-course span:not(.hero-course-price):not(.hero-course-art){font-size:12px}.hero-course-price::after{font-size:19px;margin-left:3px}.visual-course-grid{grid-template-columns:1fr;gap:18px}.course-tile .course-art{aspect-ratio:1.44}.course-tile-content{padding:20px 21px}.course-tile h3{font-size:23px}.tile-cta{font-size:16px}.tile-meta strong{font-size:19px}.section-title{font-size:29px}}
 
 </style>
 </head>
@@ -669,9 +702,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="hero-right">
       <div class="hero-programs new-schedule">
         <div class="hero-prog-title"><img src="로고.png" alt="" width="36" height="36" onerror="this.style.display='none'">2027년 정규교육</div>
-        <a href="#course-basic" class="hero-course"><div><strong>AI 돈공부 기초반</strong><span>월 2회 · 회당 2시간</span></div><span class="hero-course-price">60,000원</span></a>
-        <a href="#course-practice" class="hero-course"><div><strong>AI 돈공부 실천반</strong><span>주 1회 · 총 4회 · 회당 2시간</span></div><span class="hero-course-price">150,000원</span></a>
-        <a href="#course-tax" class="hero-course"><div><strong>사장님 세금학교</strong><span>월 2회 · 회당 2시간</span></div><span class="hero-course-price">80,000원</span></a>
+        <a href="course-basic.html" class="hero-course"><span class="course-art hero-course-art art-basic" aria-hidden="true"></span><div class="hero-course-text"><strong>AI 돈공부 기초반</strong><span>월 2회 · 회당 2시간</span></div><span class="hero-course-price">60,000원</span></a>
+        <a href="course-practice.html" class="hero-course"><span class="course-art hero-course-art art-practice" aria-hidden="true"></span><div class="hero-course-text"><strong>AI 돈공부 실천반</strong><span>주 1회 · 총 4회 · 회당 2시간</span></div><span class="hero-course-price">150,000원</span></a>
+        <a href="course-tax.html" class="hero-course"><span class="course-art hero-course-art art-tax" aria-hidden="true"></span><div class="hero-course-text"><strong>사장님 세금학교</strong><span>월 2회 · 회당 2시간</span></div><span class="hero-course-price">80,000원</span></a>
         <p class="hero-schedule-note">2027년 과정 사전신청 · 개강 일정 별도 안내</p>
         <a href="#apply" class="btn-primary schedule-btn">강의 사전신청</a>
       </div>
@@ -683,51 +716,48 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section id="courses">
   <div class="section-inner">
     <span class="section-tag">2027 정규교육</span>
-    <h2 class="section-title">리본라운지 강의 안내</h2>
-    <p class="section-desc">AI 입문부터 자산관리 실천, 사업자 세금까지. 과정 제목을 클릭하면 자세한 강의 안내와 신청 방법을 확인할 수 있습니다.</p>
-    <div class="course-grid">
-      <details class="course-card course-disclosure" id="course-basic">
-        <summary class="course-header basic">
-          <span class="course-kind">AI 입문</span>
-          <span class="course-title">리본쌤의 AI 돈공부 기초반</span>
-          <span class="course-subtitle">AI로 시작하는 돈공부</span>
-          <span class="course-summary-meta"><span>월 2회 · 회당 2시간</span><strong>60,000원</strong></span>
-          <span class="course-toggle"><span class="show-details">강의 안내 보기</span><span class="hide-details">강의 안내 닫기</span><span class="course-chevron" aria-hidden="true"></span></span>
-        </summary>
-        <div class="course-content"><p class="course-audience">AI가 처음인 중장년·시니어 및 돈관리 입문자</p><div class="course-meta"><span>월 2회 · 회당 2시간</span><span>8~10명 소그룹</span></div>
-        <ol class="course-outline"><li><span class="course-step">1회</span><span>스마트폰 ChatGPT 시작하기 · 나만의 AI 돈관리 비서 만들기</span></li><li><span class="course-step">2회</span><span>벌기·모으기·아끼기·불리기·지키기 · 나의 경제생활 점검</span></li></ol>
-        <div class="course-result"><strong>수료 결과물</strong><br>AI 돈관리 비서 질문 카드 · 마이 라이프 셀프체크</div>
-        <div class="course-price"><span>수강료</span><strong>60,000원</strong></div><a href="#apply" data-course="basic" class="btn-primary course-button">사전신청하기</a></div>
-      </details>
-<details class="course-card course-disclosure" id="course-practice">
-        <summary class="course-header practice">
-          <span class="course-kind">자산관리 실천</span>
-          <span class="course-title">리본쌤의 AI 돈공부 실천반</span>
-          <span class="course-subtitle">나의 자산 리모델링</span>
-          <span class="course-summary-meta"><span>주 1회 · 총 4회</span><strong>150,000원</strong></span>
-          <span class="course-toggle"><span class="show-details">강의 안내 보기</span><span class="hide-details">강의 안내 닫기</span><span class="course-chevron" aria-hidden="true"></span></span>
-        </summary>
-        <div class="course-content"><p class="course-audience">기초반 수료자 또는 AI 기본 활용이 가능한 중장년·은퇴 준비자</p><div class="course-meta"><span>주 1회 · 총 4회 · 회당 2시간</span><span>8~10명 소그룹</span></div>
-        <ol class="course-outline"><li><span class="course-step">1주</span><span>벌기·모으기 — 소득·자산·현금흐름 정리</span></li><li><span class="course-step">2주</span><span>아끼기 — 소비·고정지출 점검</span></li><li><span class="course-step">3주</span><span>불리기 — 금융·연금·부동산 비교 점검</span></li><li><span class="course-step">4주</span><span>지키기 — 세금·건강보험료 점검 및 90일 실행계획</span></li></ol>
-        <div class="course-result"><strong>수료 결과물</strong><br>라이프리셋 포트폴리오 교재 포함 · 90일 실행계획</div>
-        <div class="course-price"><span>수강료</span><strong>150,000원</strong></div><a href="#apply" data-course="practice" class="btn-primary course-button">사전신청하기</a></div>
-      </details>
-<details class="course-card course-disclosure" id="course-tax">
-        <summary class="course-header tax">
-          <span class="course-kind">사업자 실무</span>
-          <span class="course-title">소택언니의 사장님 세금학교</span>
-          <span class="course-subtitle">사장님이 꼭 알아야 할 세금과 건강보험료</span>
-          <span class="course-summary-meta"><span>월 2회 · 회당 2시간</span><strong>80,000원</strong></span>
-          <span class="course-toggle"><span class="show-details">강의 안내 보기</span><span class="hide-details">강의 안내 닫기</span><span class="course-chevron" aria-hidden="true"></span></span>
-        </summary>
-        <div class="course-content"><p class="course-audience">개인사업자·소상공인·프리랜서·예비 창업자</p><div class="course-meta"><span>월 2회 · 회당 2시간</span><span>8~10명 소그룹</span></div>
-        <ol class="course-outline"><li><span class="course-step">1회</span><span>부가가치세·원천세·사업자 유형 · 홈택스 매입·매출 확인</span></li><li><span class="course-step">2회</span><span>종합소득세와 건강보험료 · 보험료 조회 및 모의계산 활용</span></li></ol>
-        <div class="course-result"><strong>수료 결과물</strong><br>매입·매출 관리표 · 세금·건강보험료 점검표</div>
-        <div class="course-price"><span>수강료</span><strong>80,000원</strong></div><a href="#apply" data-course="tax" class="btn-primary course-button">사전신청하기</a></div>
-      </details>
+    <h2 class="section-title">나에게 맞는 돈공부를 시작하세요.</h2>
+    <p class="section-desc">강의를 선택하면 상세 커리큘럼과 수강 신청 안내를 확인할 수 있습니다.</p>
+    <div class="course-grid visual-course-grid">
+      <article class="course-tile" id="course-basic">
+        <a class="course-tile-link" href="course-basic.html">
+          <span class="course-art art-basic" aria-hidden="true"></span>
+          <div class="course-tile-content">
+            <span class="course-label">AI 입문</span>
+            <h3>리본쌤의 AI 돈공부 기초반</h3>
+            <p>AI로 시작하는 돈공부</p>
+            <div class="tile-meta"><span>월 2회 · 회당 2시간</span><strong>60,000원</strong></div>
+            <span class="tile-cta">강의 안내 보기 <span aria-hidden="true">›</span></span>
+          </div>
+        </a>
+      </article>
+      <article class="course-tile" id="course-practice">
+        <a class="course-tile-link" href="course-practice.html">
+          <span class="course-art art-practice" aria-hidden="true"></span>
+          <div class="course-tile-content">
+            <span class="course-label">자산관리 실천</span>
+            <h3>리본쌤의 AI 돈공부 실천반</h3>
+            <p>나의 자산 리모델링</p>
+            <div class="tile-meta"><span>주 1회 · 총 4회</span><strong>150,000원</strong></div>
+            <span class="tile-cta">강의 안내 보기 <span aria-hidden="true">›</span></span>
+          </div>
+        </a>
+      </article>
+      <article class="course-tile" id="course-tax">
+        <a class="course-tile-link" href="course-tax.html">
+          <span class="course-art art-tax" aria-hidden="true"></span>
+          <div class="course-tile-content">
+            <span class="course-label">사업자 실무</span>
+            <h3>소택언니의 사장님 세금학교</h3>
+            <p>사장님이 꼭 알아야 할 세금과 건강보험료</p>
+            <div class="tile-meta"><span>월 2회 · 회당 2시간</span><strong>80,000원</strong></div>
+            <span class="tile-cta">강의 안내 보기 <span aria-hidden="true">›</span></span>
+          </div>
+        </a>
+      </article>
     </div>
     <div class="schedule-strip"><div><strong>기초반 + 실천반 통합 수강</strong><p>AI 활용을 배우고 자산관리까지 실천하는 연계 과정 · 190,000원</p></div><a href="#apply" data-course="bundle" class="btn-outline">통합과정 신청</a></div>
-    <p class="section-note">기초반과 세금학교는 같은 요일에 격주로 운영하며, 실천반은 주 1회 운영 예정입니다. 첫 개강 날짜와 시간은 신청자에게 별도 안내합니다. 사전신청은 결제나 수강 확정을 의미하지 않습니다.</p>
+    <p class="section-note">2027년 과정 사전신청을 받고 있습니다. 개강 일정은 신청자에게 별도 안내합니다.</p>
   </div>
 </section>
 
@@ -738,16 +768,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <h2 class="section-title">기관·기업 출강 제안</h2>
     <p class="section-desc">공공기관과 기업을 위한 3시간 실천형 경제교육. 교육 대상과 목적에 따라 특강 및 연속 과정을 맞춤 구성합니다.</p>
     <div class="lecture-grid new-lecture-grid">
-      <article class="lec-card new-lec-card"><span class="lecture-audience">공공기관·지자체·평생교육원·복지관</span><h3>리본쌤의 AI 인생 2막 돈공부</h3><p class="lecture-subtitle">AI로 돈을 배우고, 삶을 다시 디자인하다.</p><p class="lecture-description">중장년과 시니어가 스마트폰과 AI를 활용하여 생활경제를 이해하고 자신의 자산과 노후 준비를 스스로 점검하는 실천형 경제교육입니다.</p>
+      <article class="lec-card new-lec-card"><span class="lecture-audience">공공기관·지자체·평생교육원·복지관</span><h3><a href="proposal-public.html">리본쌤의 AI 인생 2막 돈공부</a></h3><p class="lecture-subtitle">AI로 돈을 배우고, 삶을 다시 디자인하다.</p><p class="lecture-description">중장년과 시니어가 스마트폰과 AI를 활용하여 생활경제를 이해하고 자신의 자산과 노후 준비를 스스로 점검하는 실천형 경제교육입니다.</p>
         <div class="lecture-time">3시간 특강 · 휴식 20분 포함</div>
-        <ol class="lecture-steps"><li><span>50분</span>스마트폰으로 시작하는 AI 돈공부</li><li><span>50분</span>벌기·모으기·아끼기·불리기·지키기</li><li><span>60분</span>AI를 활용한 나의 경제생활과 자산 점검</li></ol>
-        <div class="course-result"><strong>교육 결과물</strong><br>마이 라이프 셀프체크 및 개인별 실천과제</div>
         <div class="lecture-actions"><a href="proposal-public.html" class="btn-outline">강의 제안서 보기</a><a href="#apply" data-course="public" class="btn-primary">출강 문의하기</a></div>
       </article>
-<article class="lec-card new-lec-card"><span class="lecture-audience">기업·임직원·퇴직예정자·CEO 교육</span><h3>AI로 준비하는 직장인의 인생 2막</h3><p class="lecture-subtitle">월급은 끝나도 인생은 계속된다.</p><p class="lecture-description">임직원의 경제생활 관리 역량을 높이고 은퇴 이후 소득·자산·연금·세금·건강보험료를 점검하여 안정적인 인생 후반기를 준비하도록 돕는 실천형 교육입니다.</p>
+<article class="lec-card new-lec-card"><span class="lecture-audience">기업·임직원·퇴직예정자·CEO 교육</span><h3><a href="proposal-business.html">AI로 준비하는 직장인의 인생 2막</a></h3><p class="lecture-subtitle">월급은 끝나도 인생은 계속된다.</p><p class="lecture-description">임직원의 경제생활 관리 역량을 높이고 은퇴 이후 소득·자산·연금·세금·건강보험료를 점검하여 안정적인 인생 후반기를 준비하도록 돕는 실천형 교육입니다.</p>
         <div class="lecture-time">3시간 특강 · 휴식 20분 포함</div>
-        <ol class="lecture-steps"><li><span>50분</span>월급과 생활비, 나의 현금흐름 점검</li><li><span>50분</span>은퇴 이후의 자산·연금·세금·건강보험료</li><li><span>60분</span>AI를 활용한 인생 2막 자산 리모델링</li></ol>
-        <div class="course-result"><strong>교육 결과물</strong><br>은퇴 후 현금흐름 점검표 및 인생 2막 실행계획</div>
         <div class="lecture-actions"><a href="proposal-business.html" class="btn-outline">강의 제안서 보기</a><a href="#apply" data-course="business" class="btn-primary">출강 문의하기</a></div>
       </article>
     </div>
@@ -1023,17 +1049,6 @@ function toggleMenu() {
 }
 (function(){
 
-  // If a visitor chooses a course in the hero, open that course before scrolling.
-  function openCourseFromHash(hash){
-    if(!hash||!hash.startsWith('#course-'))return;
-    const panel=document.getElementById(hash.slice(1));
-    if(panel&&panel.matches('details.course-disclosure'))panel.open=true;
-  }
-  document.querySelectorAll('a.hero-course').forEach(link=>{
-    link.addEventListener('click',()=>openCourseFromHash(link.hash));
-  });
-  window.addEventListener('hashchange',()=>openCourseFromHash(location.hash));
-  openCourseFromHash(location.hash);
   const form=document.getElementById('applicationForm');
   const choice=document.getElementById('courseChoice');
   const status=document.getElementById('applicationStatus');
